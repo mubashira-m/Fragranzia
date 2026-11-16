@@ -1,9 +1,14 @@
+
 import React, { useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 import "./SignUp.css";
 
-
 function SignUp() {
-  // Form data
+
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     username: "",
     email: "",
@@ -12,10 +17,8 @@ function SignUp() {
     agree: false,
   });
 
-  // Error messages
   const [errors, setErrors] = useState({});
 
-  // Show / hide password
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
@@ -28,7 +31,6 @@ function SignUp() {
       [name]: type === "checkbox" ? checked : value,
     });
 
-    // Clear error when user starts typing
     setErrors({
       ...errors,
       [name]: "",
@@ -37,67 +39,113 @@ function SignUp() {
 
   // Validation
   const validate = () => {
+
     let newErrors = {};
 
-    // Username
     if (formData.username.trim() === "") {
       newErrors.username = "Username is required";
-    } else if (formData.username.length < 3) {
+    } else if (formData.username.trim().length < 3) {
       newErrors.username = "Username must be at least 3 characters";
     }
 
-    // Email
     if (formData.email.trim() === "") {
       newErrors.email = "Email is required";
-    } else if (!formData.email.includes("@")) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = "Enter a valid email";
     }
 
-    // Password
     if (formData.password === "") {
       newErrors.password = "Password is required";
     } else if (formData.password.length < 6) {
       newErrors.password = "Password must be at least 6 characters";
     }
 
-    // Confirm password
     if (formData.confirmPassword === "") {
       newErrors.confirmPassword = "Please confirm your password";
     } else if (formData.password !== formData.confirmPassword) {
       newErrors.confirmPassword = "Passwords do not match";
     }
 
-    // Terms
     if (!formData.agree) {
       newErrors.agree = "Please accept Terms & Conditions";
     }
 
     setErrors(newErrors);
 
-    // Return true if there are no errors
     return Object.keys(newErrors).length === 0;
   };
 
   // Submit form
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
+
     e.preventDefault();
 
-    if (validate()) {
-      alert("Account created successfully!");
+    // Validate form
+    if (!validate()) {
 
-      console.log(formData);
+      Swal.fire({
+        title: "Invalid Details!",
+        text: "Please check all fields and correct the errors.",
+        icon: "warning",
+        confirmButtonColor: "#00465a",
+        confirmButtonText: "OK",
+      });
+
+      return;
+    }
+
+    try {
+
+      const res = await axios.post(
+        "http://localhost:5000/auth/register",
+        {
+          username: formData.username.trim(),
+          email: formData.email.trim(),
+          password: formData.password,
+        }
+      );
+
+      localStorage.setItem("token", res.data.token);
+
+      // Success alert
+      await Swal.fire({
+        title: "Account Created!",
+        text: "Welcome to Fragranzia. Your account has been created successfully.",
+        icon: "success",
+        confirmButtonColor: "#00465a",
+        timer: 2000,
+        showConfirmButton: false,
+      });
+
+      navigate("/");
+
+    } catch (error) {
+
+      console.log("Signup Error:", error);
+
+      Swal.fire({
+        title: "Registration Failed!",
+        text:
+          error.response?.data?.message ||
+          "Something went wrong. Please try again.",
+        icon: "error",
+        confirmButtonColor: "#00465a",
+        confirmButtonText: "Try Again",
+      });
+
     }
   };
 
   return (
-    <div className="page">
+    <div className="signUp-page">
 
       {/* LEFT SIDE */}
-      <div className="left-section" >
+      <div className="left-section">
 
-        <div className="overlay"  ></div>
-     
+        <div className="overlay"></div>
+
         <div className="left-content">
+
           <h1>Let's Get Started!</h1>
 
           <p>
@@ -105,10 +153,10 @@ function SignUp() {
             <br />
             full potential of Fragranzia.
           </p>
+
         </div>
 
       </div>
-
 
       {/* RIGHT SIDE */}
       <div className="right-section">
@@ -130,7 +178,6 @@ function SignUp() {
 
           </div>
 
-
           {/* Divider */}
           <div className="divider">
             <span></span>
@@ -138,15 +185,11 @@ function SignUp() {
             <span></span>
           </div>
 
-
           {/* Username */}
           <div className="input-group">
 
-            <div
-              className={`input-box ${
-                errors.username ? "input-error" : ""
-              }`}
-            >
+            <div className={`input-box ${errors.username ? "input-error" : ""}`}>
+
               <span className="icon">◉</span>
 
               <input
@@ -156,6 +199,7 @@ function SignUp() {
                 value={formData.username}
                 onChange={handleChange}
               />
+
             </div>
 
             {errors.username && (
@@ -164,15 +208,11 @@ function SignUp() {
 
           </div>
 
-
           {/* Email */}
           <div className="input-group">
 
-            <div
-              className={`input-box ${
-                errors.email ? "input-error" : ""
-              }`}
-            >
+            <div className={`input-box ${errors.email ? "input-error" : ""}`}>
+
               <span className="icon">✉</span>
 
               <input
@@ -182,6 +222,7 @@ function SignUp() {
                 value={formData.email}
                 onChange={handleChange}
               />
+
             </div>
 
             {errors.email && (
@@ -190,15 +231,11 @@ function SignUp() {
 
           </div>
 
-
           {/* Password */}
           <div className="input-group">
 
-            <div
-              className={`input-box ${
-                errors.password ? "input-error" : ""
-              }`}
-            >
+            <div className={`input-box ${errors.password ? "input-error" : ""}`}>
+
               <span className="icon">🔒</span>
 
               <input
@@ -216,6 +253,7 @@ function SignUp() {
               >
                 {showPassword ? "◉" : "◌"}
               </button>
+
             </div>
 
             {errors.password && (
@@ -224,15 +262,11 @@ function SignUp() {
 
           </div>
 
-
           {/* Confirm Password */}
           <div className="input-group">
 
-            <div
-              className={`input-box ${
-                errors.confirmPassword ? "input-error" : ""
-              }`}
-            >
+            <div className={`input-box ${errors.confirmPassword ? "input-error" : ""}`}>
+
               <span className="icon">🔒</span>
 
               <input
@@ -250,21 +284,20 @@ function SignUp() {
               >
                 {showConfirm ? "◉" : "◌"}
               </button>
+
             </div>
 
             {errors.confirmPassword && (
-              <p className="error">
-                {errors.confirmPassword}
-              </p>
+              <p className="error">{errors.confirmPassword}</p>
             )}
 
           </div>
-
 
           {/* Terms */}
           <div className="terms">
 
             <label>
+
               <input
                 type="checkbox"
                 name="agree"
@@ -274,10 +307,14 @@ function SignUp() {
 
               <span>
                 Agree with{" "}
-                <a href="#" onClick={(e) => e.preventDefault()}>
+                <a
+                  href="#"
+                  onClick={(e) => e.preventDefault()}
+                >
                   Terms & Conditions
                 </a>
               </span>
+
             </label>
 
             {errors.agree && (
@@ -286,19 +323,25 @@ function SignUp() {
 
           </div>
 
-
           {/* Submit */}
           <button type="submit" className="signup-btn">
             Sign up
           </button>
 
-
           {/* Login */}
           <p className="login-text">
             Already have an account?{" "}
-            <a href="#" onClick={(e) => e.preventDefault()}>
+
+            <a
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate("/login");
+              }}
+            >
               Sign In
             </a>
+
           </p>
 
         </form>

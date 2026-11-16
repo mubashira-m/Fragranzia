@@ -1,0 +1,143 @@
+.home-header {
+  width: 100%;
+  min-height: 85px;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: #fcfdfd;
+  border-bottom: 1px solid #e3e8eb;
+  box-sizing: border-box;
+}
+
+.home-logo {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color:  #14055a;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.home-nav a {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: #00465a;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+.home-nav a:hover,
+.home-nav a.active {
+  color: #00465a;
+}
+.home-nav a.active::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #010ca3;
+  bottom: -5px;
+  left: 0;
+}
+.home-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.home-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #8ea3c2;
+  border-radius: 4px;
+}
+
+.home-search input {
+  width: 115px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #0a2a85;
+}
+.home-search input::placeholder {
+  color: #9cb5fc;
+}
+
+
+.home-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #022b77;
+  cursor: pointer;
+}
+
+.home-icon small {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #170481;
+  color: white;
+  font-size: 10px;
+}
+.home-icon:hover {
+  color: #10a5fc;
+  transform: translateY(-2px);
+}
+
+
+@media (max-width: 900px) {
+  .home-header {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .home-nav {
+    gap: 18px;
+  }
+
+  .home-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .home-logo {
+    font-size: 24px;
+  }
+
+  .home-nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .home-search input {
+    width: 100px;
+  }
+
+  .home-actions {
+    gap: 10px;
+  }
+}

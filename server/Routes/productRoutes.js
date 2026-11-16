@@ -7,9 +7,9 @@ const {
   editProduct,
   getProduct,
   toggleBlock
-} = require("../controllers/productController");
+} = require("../Controllers/productController");
 
-const upload = require("../config/multer");
+const upload = require("../middleware/upload");
 
 const router = express.Router();
 

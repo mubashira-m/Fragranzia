@@ -1,0 +1,162 @@
+.admin-layout {
+  min-height: 100vh;
+
+  background-color: #f7f8f7;
+}
+
+.user-list-page {
+  margin-left: 180px;
+  padding: 30px;
+  min-height: 100vh;
+  background: #f7f5f2;
+}
+
+/* HEADER */
+
+.user-header {
+  margin-bottom: 25px;
+}
+
+.user-header h1 {
+  /* margin: 0; */
+  font-size: 28px;
+  color: #2d211b;
+  font-weight: 600;
+}
+
+.user-header p {
+  margin-top: 6px;
+  color: #777;
+  font-size: 14px;
+}
+
+/* CARD */
+
+.user-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* TABLE */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.user-table th {
+  text-align: left;
+  padding: 16px;
+  background: #f5f1ed;
+  color: #5a4637;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.user-table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  color: #555;
+  font-size: 14px;
+}
+
+.user-table tbody tr:hover {
+  background: #faf8f6;
+}
+
+/* USER NAME */
+
+.user-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #2d211b;
+  font-weight: 500;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #d8b08c;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+}
+
+/* STATUS */
+
+.status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.active {
+  background: #e7f6ec;
+  color: #238443;
+}
+
+.status.blocked {
+  background: #fde8e8;
+  color: #c53030;
+}
+
+/* ACTION BUTTON */
+
+.action-btn {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.action-btn.block {
+  background: #f5e5d8;
+  color: #7b4f2f;
+}
+
+.action-btn.block:hover {
+  background: #e8d1bd;
+}
+
+.action-btn.unblock {
+  background: #e7f6ec;
+  color: #238443;
+}
+
+.action-btn.unblock:hover {
+  background: #d2eedb;
+}
+
+/* NO USERS */
+
+.no-users {
+  text-align: center;
+  padding: 40px !important;
+  color: #999 !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .user-list-page {
+    margin-left: 0;
+    padding: 20px;
+  }
+}

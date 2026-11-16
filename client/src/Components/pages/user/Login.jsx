@@ -1,59 +1,104 @@
 import { useState } from "react";
 import "./Login.css";
-
+import { useNavigate, Link } from "react-router-dom";
+import axios from "axios";
+import Swal from "sweetalert2";
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
-
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+  const navigate = useNavigate();
 
-    if (!username || !password) {
-      alert("Please enter username and password");
-      return;
+  
+const handleLogin = async (e) => {
+  e.preventDefault();
+
+  // Check empty fields
+  if (!email || !password) {
+    Swal.fire({
+      title: "Missing Details!",
+      text: "Please enter your email and password.",
+      icon: "warning",
+      confirmButtonColor: "#00465a",
+    });
+    return;
+  }
+
+  try {
+    // Send login details to backend
+    const res = await axios.post("http://localhost:5000/auth/login", {
+      email: email,
+      password: password,
+    });
+
+    // Save login details
+    localStorage.setItem("token", res.data.token);
+    localStorage.setItem("userId", res.data.user._id);
+    localStorage.setItem("role", res.data.user.role);
+
+    // Success alert
+    await Swal.fire({
+      title: "Login Successful!",
+      text: "Welcome back to Fragranzia.",
+      icon: "success",
+      confirmButtonColor: "#00465a",
+      timer: 1500,
+      showConfirmButton: false,
+    });
+
+    // Navigate based on role
+    if (res.data.user.role === "admin") {
+      navigate("/admin");
+    } else {
+      navigate("/");
     }
 
-    alert("Login successful!");
-  };
+  } catch (error) {
+    console.error("Login error:", error);
+
+    Swal.fire({
+      title: "Login Failed!",
+      text:
+        error.response?.data?.message ||
+        "Invalid email or password. Please try again.",
+      icon: "error",
+      confirmButtonColor: "#00465a",
+      confirmButtonText: "Try Again",
+    });
+  }
+};
+
+    
 
   return (
     <div className="login-page">
-
       {/* LEFT SECTION */}
       <div className="welcome-section">
-
         <div className="welcome-content">
           <h1>Welcome Back</h1>
-
           <p>
             Glad to see you again! Access your
             <br />
             account to explore more
           </p>
         </div>
-
       </div>
 
       {/* RIGHT SECTION */}
       <div className="login-section">
-
         <div className="login-container">
-
           {/* SOCIAL BUTTONS */}
           <div className="social-buttons">
-
-            <button className="social-btn">
+            <button type="button" className="social-btn">
               <span className="google-icon">G</span>
               Google
             </button>
 
-            <button className="social-btn">
+            <button type="button" className="social-btn">
               <span className="facebook-icon">f</span>
               Facebook
             </button>
-
           </div>
 
           {/* DIVIDER */}
@@ -65,24 +110,19 @@ function Login() {
 
           {/* LOGIN FORM */}
           <form onSubmit={handleLogin}>
-
-            {/* USERNAME */}
             <div className="input-box">
-
               <span className="input-icon">◉</span>
 
               <input
-                type="text"
-                placeholder="Enter your username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                type="email"
+                placeholder="Enter your email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
               />
-
             </div>
 
-            {/* PASSWORD */}
             <div className="input-box">
-
               <span className="input-icon">♙</span>
 
               <input
@@ -90,6 +130,7 @@ function Login() {
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                required
               />
 
               <span
@@ -98,31 +139,23 @@ function Login() {
               >
                 {showPassword ? "◉" : "◌"}
               </span>
-
             </div>
 
-            {/* FORGOT PASSWORD */}
             <div className="forgot">
               <a href="#">Forgot Password?</a>
             </div>
 
-            {/* LOGIN BUTTON */}
             <button className="login-btn" type="submit">
               Log In
             </button>
-
           </form>
 
           {/* SIGN UP */}
           <p className="signup-text">
-            Don't have an account?{" "}
-            <a href="#">Sign Up</a>
+            Don't have an account? <Link to="/register">Sign Up</Link>
           </p>
-
         </div>
-
       </div>
-
     </div>
   );
 }

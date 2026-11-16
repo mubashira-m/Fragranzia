@@ -1,9 +1,16 @@
-.add-product-page {
+.admin-layout {
   min-height: 100vh;
 
+  background-color: #f7f8f7;
+}
+
+
+.add-product-page {
+  min-height: 100vh;
+margin-left: 180px;
   background: #f7f8fa;
 
-  padding: 30px 40px;
+  padding: 20px 30px;
 }
 
 

@@ -1,25 +1,38 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+
 const path = require("path");
 const connectDb = require("./Config/db");
-
+const cartRoutes = require("./Routes/cartRoutes");
 const categoryRoutes = require("./Routes/CategoryRoutes");
 const productRoutes = require("./Routes/productRoutes");
-
+const authRoutes = require("./Routes/authRoutes");
+const profileRoutes = require("./Routes/profileRoutes");
+const addressRoutes = require("./Routes/addressRoutes");
+const orderRoutes = require("./Routes/orderRoutes");
+const wishlistRoutes = require("./Routes/wishListRoutes");
 const app = express();
 
 const PORT = 5000;
 
 connectDb();
 
+
 app.use(cors());
 app.use(express.json());
-app.use(
-  "/uploads",
-  express.static(path.join(__dirname, "uploads"))
-);
+app.use("/auth", authRoutes);
+// app.use(
+//   "/uploads",
+//   express.static(path.join(__dirname, "uploads"))
+// );
 app.use("/categories", categoryRoutes);
+app.use("/wishlist", wishlistRoutes);
+app.use("/cart", cartRoutes);
 app.use("/products", productRoutes);
+app.use("/profile", profileRoutes);
+app.use("/address", addressRoutes);
+app.use("/orders", orderRoutes);
 app.listen(PORT, () => {
   console.log(`Backend running on http://localhost:${PORT}`);
 });

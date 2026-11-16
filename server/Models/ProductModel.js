@@ -8,8 +8,9 @@ const productSchema = new mongoose.Schema(
     },
 
     category: {
-      type: String,
-      required: true,
+      type: mongoose.Schema.Types.ObjectId,
+      ref:"Category",
+      required: true
     },
 
     price: {
@@ -45,4 +46,4 @@ const productSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model("Product", productSchema);
+module.exports = mongoose.model("Products", productSchema);

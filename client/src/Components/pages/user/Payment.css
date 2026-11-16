@@ -1,0 +1,688 @@
+* {
+  box-sizing: border-box;
+}
+
+.payment-page {
+  background: #fafafa;
+  min-height: calc(100vh - 70px);
+
+  padding: 25px 3%;
+
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 25px;
+
+  font-family: Arial, sans-serif;
+}
+
+
+/* =========================
+   LEFT SIDE
+========================= */
+
+.payment-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+/* PRODUCT CARD */
+
+.product-card {
+  background: white;
+
+  border: 1px solid #dedede;
+  border-radius: 6px;
+
+  padding: 20px;
+}
+
+.checkout-product {
+  display: flex;
+  gap: 20px;
+}
+
+.checkout-product img {
+  width: 100px;
+  height: 120px;
+
+  object-fit: contain;
+
+  border-radius: 5px;
+
+  background: #f7f7f7;
+}
+
+.checkout-product-info {
+  flex: 1;
+}
+
+.checkout-product-info h3 {
+  margin: 0 0 5px;
+
+  font-size: 15px;
+
+  color: #222;
+}
+
+.rating {
+  font-size: 11px;
+  color: #777;
+}
+
+
+/* QUANTITY */
+
+.quantity {
+  display: flex;
+  align-items: center;
+
+  width: fit-content;
+
+  border: 1px solid #222;
+  border-radius: 5px;
+
+  margin: 8px 0;
+}
+
+.quantity button {
+  border: none;
+  background: white;
+
+  width: 25px;
+  height: 25px;
+
+  cursor: pointer;
+
+  font-size: 15px;
+}
+
+.quantity span {
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+
+/* PRICE */
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.price-row strong {
+  font-size: 16px;
+  color: #111;
+}
+
+.price-row del {
+  color: #888;
+  font-size: 10px;
+}
+
+.discount {
+  color: #18834b;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.delivery-text {
+  font-size: 10px;
+  color: #444;
+
+  margin-bottom: 4px;
+}
+
+.return-text {
+  margin: 0;
+
+  color: #18834b;
+
+  font-size: 10px;
+}
+
+
+/* =========================
+   PERSONAL DETAILS
+========================= */
+
+.personal-section {
+  background: white;
+
+  border-radius: 6px;
+
+  padding: 0 0 20px;
+}
+
+.personal-section h2 {
+  font-size: 15px;
+  margin: 0 0 12px;
+  color: #111;
+}
+
+.personal-section h4 {
+  font-size: 12px;
+  margin: 15px 0 8px;
+}
+
+
+/* ADDRESS BUTTONS */
+
+.address-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.address-buttons button {
+  border: none;
+
+  padding: 8px 15px;
+
+  border-radius: 3px;
+
+  font-size: 10px;
+
+  cursor: pointer;
+}
+
+.add-address {
+  background: #e8e8e8;
+}
+
+.address-tab {
+  background: #e8e8e8;
+}
+
+.address-tab.active {
+  background: #00465a;
+  color: white;
+}
+
+
+/* ADDRESS */
+
+.address-card {
+  border: 1px solid #00465a;
+
+  border-radius: 4px;
+
+  padding: 12px;
+
+  font-size: 10px;
+
+  max-width: 100%;
+}
+
+.address-card strong {
+  color: #222;
+}
+
+.address-card p {
+  line-height: 1.5;
+
+  color: #555;
+
+  margin: 12px 0 0;
+}
+
+.no-address {
+  border: 1px dashed #aaa;
+  padding: 20px;
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+}
+
+
+/* =========================
+   RIGHT SIDE
+========================= */
+
+.payment-right {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+
+/* PRICE CARD */
+
+.price-card {
+  background: white;
+
+  border: 1px solid #dedede;
+
+  border-radius: 6px;
+
+  padding: 16px;
+}
+
+.price-card h2,
+.payment-card h2 {
+  font-size: 15px;
+
+  margin: 0 0 18px;
+
+  color: #111;
+}
+
+.price-detail-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  font-size: 10px;
+
+  margin-bottom: 12px;
+
+  color: #333;
+}
+
+.green {
+  color: #18834b;
+}
+
+.price-card hr {
+  border: none;
+
+  border-top: 1px solid #ddd;
+
+  margin: 15px 0;
+}
+
+.total-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  font-size: 12px;
+
+  color: #222;
+}
+
+.total-row strong {
+  font-size: 15px;
+}
+
+
+/* =========================
+   PAYMENT CARD
+========================= */
+
+.payment-card {
+  background: white;
+
+  border: 1px solid #dedede;
+
+  border-radius: 6px;
+
+  padding: 18px;
+}
+
+.payment-option {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 10px 0;
+
+  font-size: 11px;
+
+  color: #333;
+
+  cursor: pointer;
+}
+
+.payment-option input {
+  accent-color: #00465a;
+
+  cursor: pointer;
+}
+
+
+/* PAY NOW */
+
+.pay-now {
+  width: 100%;
+
+  border: none;
+
+  background: #00465a;
+
+  color: white;
+
+  padding: 11px;
+
+  margin-top: 12px;
+
+  border-radius: 3px;
+
+  font-size: 11px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.pay-now:hover {
+  background: #003746;
+}
+
+.pay-now:disabled {
+  background: #8daab1;
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+
+  .payment-page {
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+
+  .payment-right {
+    order: -1;
+  }
+
+  .checkout-product {
+    gap: 12px;
+  }
+
+  .checkout-product img {
+    width: 80px;
+    height: 100px;
+  }
+}
+
+
+@media (max-width: 500px) {
+
+  .address-buttons {
+    flex-wrap: wrap;
+  }
+
+  .checkout-product-info h3 {
+    font-size: 13px;
+  }
+
+  .price-row {
+    flex-wrap: wrap;
+  }
+}
+/* =================================
+   PAYMENT RESULT MODAL
+================================= */
+
+.payment-modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0, 25, 32, 0.55);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 20px;
+
+  z-index: 9999;
+
+  animation: modalFadeIn 0.25s ease;
+}
+
+
+/* MODAL */
+
+.payment-result-modal {
+  width: 430px;
+
+  max-width: 100%;
+
+  background: white;
+
+  border-radius: 14px;
+
+  padding: 40px 35px 32px;
+
+  text-align: center;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.18);
+
+  animation: modalScale 0.25s ease;
+}
+
+
+/* SUCCESS ICON */
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+
+  margin: 0 auto 20px;
+
+  border-radius: 50%;
+
+  background: #e8f8ef;
+
+  border: 2px solid #28a765;
+
+  color: #28a765;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 42px;
+
+  font-weight: 500;
+}
+
+
+/* FAILED ICON */
+
+.failed-icon {
+  width: 75px;
+  height: 75px;
+
+  margin: 0 auto 20px;
+
+  border-radius: 50%;
+
+  background: #fff0f0;
+
+  border: 2px solid #df4b4b;
+
+  color: #df4b4b;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 43px;
+
+  font-weight: 400;
+}
+
+
+/* TITLE */
+
+.payment-result-modal h2 {
+  margin: 0;
+
+  color: #222;
+
+  font-size: 21px;
+
+  font-weight: 600;
+}
+
+
+/* DESCRIPTION */
+
+.payment-result-modal > p {
+  margin: 12px auto 0;
+
+  max-width: 320px;
+
+  color: #737373;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+
+/* ORDER NUMBER */
+
+.payment-result-modal .order-number {
+  margin-top: 10px;
+
+  color: #00465a;
+
+  font-weight: 600;
+
+  font-size: 11px;
+}
+
+
+/* BUTTON AREA */
+
+.result-buttons {
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 28px;
+}
+
+
+/* COMMON BUTTON */
+
+.result-buttons button {
+  flex: 1;
+
+  height: 42px;
+
+  border-radius: 5px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+
+/* BACK HOME */
+
+.home-btn {
+  background: white;
+
+  color: #00465a;
+
+  border: 1px solid #00465a;
+}
+
+.home-btn:hover {
+  background: #f1f7f8;
+}
+
+
+/* TRACK ORDER */
+
+.track-btn {
+  background: #00465a;
+
+  color: white;
+
+  border: 1px solid #00465a;
+}
+
+.track-btn:hover {
+  background: #003746;
+}
+
+
+/* TRY AGAIN */
+
+.try-again-btn {
+  background: #00465a;
+
+  color: white;
+
+  border: 1px solid #00465a;
+}
+
+.try-again-btn:hover {
+  background: #003746;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes modalFadeIn {
+
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+
+}
+
+
+@keyframes modalScale {
+
+  from {
+    opacity: 0;
+
+    transform: scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+
+  .payment-result-modal {
+    padding: 32px 22px 25px;
+  }
+
+  .result-buttons {
+    flex-direction: column;
+  }
+
+  .result-buttons button {
+    width: 100%;
+  }
+
+}

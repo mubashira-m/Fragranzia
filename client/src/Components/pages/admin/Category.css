@@ -1,59 +1,58 @@
-* {
-  margin: 0;
-  padding: 0;
+.admin-layout {
+  min-height: 100vh;
+
+  background-color: #f7f8f7;
+}
+
+/* =========================
+   ADMIN CATEGORY PAGE
+========================= */
+
+.category-page {
+
+  min-height: 100vh;
+  background: #f6f7f9;
+  padding: 30px;
+  margin-left: 180px;
   box-sizing: border-box;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f6f8;
-  color: #333;
-}
-
-.page {
-  min-height: 100vh;
-  padding: 25px;
-}
-
-
 /* =========================
-   HEADER
+   PAGE HEADER
 ========================= */
 
 .page-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .page-header h2 {
-  font-size: 24px;
-  margin-bottom: 5px;
+  margin: 0;
+  font-size: 26px;
+  color: #222;
+  font-weight: 600;
 }
 
-.page-header p {
-  color: #888;
-  font-size: 13px;
-}
-
-
-/* ADD CATEGORY BUTTON */
+/* Add Category Button */
 
 .add-category-btn {
-  background: #3bc046;
   border: none;
+  background: #029728;
   color: white;
   padding: 11px 18px;
-  border-radius: 5px;
+  border-radius: 6px;
+  font-size: 14px;
   cursor: pointer;
-  font-size: 13px;
+  transition: 0.2s;
 }
 
 .add-category-btn:hover {
-  background: hsl(143, 79%, 57%);
+  background: #444444;
 }
-
 
 /* =========================
    CONTENT AREA
@@ -65,265 +64,241 @@ body {
   align-items: flex-start;
 }
 
+/* =========================
+   CATEGORY TABLE
+========================= */
 
 /* =========================
-   TABLE
+   CATEGORY TABLE
 ========================= */
 
 .category-table {
-  background: white;
-  border-radius: 4px;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
-
   width: 100%;
-
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e5e5e5;
   overflow: hidden;
-
-  transition: 0.3s;
 }
-
-
-/* When add box opens */
-
-.table-small {
-  width: calc(100% - 360px);
-}
-
-
-.table-head,
-.table-row {
-  display: grid;
-
-  grid-template-columns:
-    1.2fr
-    1.5fr
-    1fr
-    0.8fr;
-
-  align-items: center;
-
-  text-align: center;
-}
-
 
 /* TABLE HEADER */
 
 .table-head {
-  background: #e8ebef;
-
-  font-size: 11px;
-
-  font-weight: bold;
-
-  padding: 7px 10px;
-
+  display: grid;
+  grid-template-columns: 1.2fr 2.5fr 1fr 1fr;
+  align-items: center;
+  background: #f1f2f4;
+  padding: 15px 18px;
+  font-size: 14px;
+  font-weight: 600;
   color: #333;
+  border-bottom: 1px solid #ddd;
 }
 
+/* SCROLLABLE CATEGORY LIST */
+
+.category-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: #7f7c9b #f1eee8;
+}
 
 /* TABLE ROW */
 
 .table-row {
-  min-height: 36px;
+  display: grid;
+  grid-template-columns: 1.2fr 2.5fr 1fr 1fr;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #444;
+}
 
-  padding: 5px 10px;
-
-  border-bottom: 1px solid #e5e5e5;
-
-  font-size: 10px;
+.table-row > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 10px;
 }
 
 .table-row:last-child {
   border-bottom: none;
 }
 
+.table-row:hover {
+  background: #fafafa;
+}
 
+/* CUSTOM SCROLLBAR */
+
+.category-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.category-scroll::-webkit-scrollbar-track {
+  background: #f1eee8;
+  border-radius: 10px;
+}
+
+.category-scroll::-webkit-scrollbar-thumb {
+  background: #58639e;
+  border-radius: 10px;
+}
+
+.category-scroll::-webkit-scrollbar-thumb:hover {
+  background: #181b1b;
+}
 /* =========================
    EDIT BUTTON
 ========================= */
 
 .edit-btn {
-  background: #edf5fb;
-
-  border: 1px solid #d9e8f3;
-
-  color: #27608c;
-
-  font-size: 9px;
-
-  padding: 4px 10px;
-
+  border: none;
+  background-color: #c0d8f5 !important;
+  color: #47b976 !important;
+  padding: 7px 12px;
   border-radius: 5px;
-
   cursor: pointer;
+  font-size: 13px;
 }
 
 .edit-btn:hover {
-  background: #dcecf8;
+  background: #dfe5ec;
 }
 
-
 /* =========================
-   STATUS
+   STATUS BUTTON
 ========================= */
 
 .status-block,
 .status-unblock {
   border: none;
-
-  padding: 4px 10px;
-
+  padding: 7px 12px;
   border-radius: 5px;
-
-  font-size: 9px;
-
+  font-size: 13px;
   cursor: pointer;
 }
 
-
-/* Green */
+/* Blocked category */
 
 .status-block {
-  background: #e8f8ef;
-
-  color: #239653;
+  background: #ffe5e5;
+  color: #d32f2f;
 }
 
-
-/* Red */
+/* Unblocked category */
 
 .status-unblock {
-  background: #fff0f0;
-
-  color: #d94b4b;
+  background: #e4f7e9;
+  color: #218838;
 }
 
+.status-block:hover,
+.status-unblock:hover {
+  opacity: 0.8;
+}
 
 /* =========================
-   ADD CATEGORY PANEL
+   ADD / EDIT SIDE PANEL
 ========================= */
 
 .add-category-panel {
-  width: 340px;
+  position: fixed;
+  top: 0;
+  right: 0;
 
-  min-width: 340px;
+  width: 380px;
+  height: 100vh;
 
   background: white;
 
-  border-radius: 6px;
+  padding: 25px;
 
-  box-shadow:
-    0 2px 12px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
 
-  padding: 20px;
+  border-left: 1px solid #ddd;
 
-  animation: slideIn 0.3s ease;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
+
+  z-index: 2000;
+
+  overflow-y: auto;
 }
 
-
-/* animation */
-
-@keyframes slideIn {
-
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-}
-
-
-/* PANEL HEADER */
+/* =========================
+   PANEL HEADER
+========================= */
 
 .panel-header {
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
-
-  padding-bottom: 15px;
-
+  margin-bottom: 25px;
   border-bottom: 1px solid #eee;
-
-  margin-bottom: 20px;
+  padding-bottom: 15px;
 }
 
 .panel-header h3 {
-  font-size: 18px;
+  margin: 0;
+  font-size: 19px;
+  color: #222;
 }
 
+/* Close button */
 
 .close-btn {
   border: none;
-
   background: transparent;
-
   font-size: 25px;
-
   color: #777;
-
   cursor: pointer;
+  line-height: 1;
 }
 
 .close-btn:hover {
   color: #222;
 }
 
-
 /* =========================
    FORM
 ========================= */
 
 .form-group {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .form-group label {
   display: block;
-
-  font-size: 13px;
-
-  font-weight: 600;
-
   margin-bottom: 7px;
-
-  color: #444;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
 }
-
 
 .form-group input,
 .form-group textarea {
   width: 100%;
-
-  border: 1px solid #ddd;
-
+  box-sizing: border-box;
+  border: 1px solid #d8d8d8;
   border-radius: 5px;
-
-  padding: 10px;
-
-  font-size: 12px;
-
+  padding: 11px 12px;
+  font-size: 14px;
   outline: none;
+  font-family: inherit;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #4f7cff;
+  border-color: #555555;
 }
-
 
 .form-group textarea {
-  height: 100px;
-
-  resize: none;
+  min-height: 120px;
+  resize: vertical;
 }
-
 
 /* =========================
    PANEL BUTTONS
@@ -331,54 +306,52 @@ body {
 
 .panel-buttons {
   display: flex;
-
   justify-content: flex-end;
-
   gap: 10px;
-
   margin-top: 25px;
 }
 
+/* Cancel */
 
-.cancel-btn {
-  background: #f1f1f1;
-
-  border: none;
-
+.add-cancel-btn {
+  border: 1px solid #ccc;
+  background: white;
+  color: #ec0303;
   padding: 10px 15px;
-
   border-radius: 5px;
-
   cursor: pointer;
-
-  color: #555;
+  font-size: 14px;
 }
 
+.add-cancel-btn:hover {
+  background: #f5f5f5;
+}
 
-.save-btn {
-  background: #64da46;
+/* Save */
 
+.add-save-btn {
   border: none;
-
+  background: #3abd65;
   color: white;
-
-  padding: 10px 16px;
-
+  padding: 10px 15px;
   border-radius: 5px;
-
   cursor: pointer;
+  font-size: 14px;
 }
 
 .save-btn:hover {
-  background: #54aa32;
+  background: #444;
 }
-
 
 /* =========================
    RESPONSIVE
 ========================= */
 
-@media (max-width: 900px) {
+ @media (max-width: 900px) {
+  .category-page {
+    margin-left: 0;
+    padding: 20px;
+  }
 
   .content-area {
     flex-direction: column;
@@ -386,39 +359,31 @@ body {
 
   .category-table {
     width: 100%;
+    overflow: hidden;
   }
 
-  .table-small {
-    width: 100%;
+  .table-head,
+  .table-row {
+    grid-template-columns: 1.2fr 2fr 1fr 1fr;
+    min-width: 650px;
+  }
+
+  .category-scroll {
+    overflow-x: auto;
   }
 
   .add-category-panel {
     width: 100%;
-    min-width: 100%;
   }
-
 }
 
-
 @media (max-width: 600px) {
-
-  .page {
+  .category-page {
     padding: 15px;
   }
 
   .page-header {
     align-items: flex-start;
     gap: 15px;
-    flex-direction: column;
   }
-
-  .table-head,
-  .table-row {
-    grid-template-columns:
-      1fr
-      1fr
-      80px
-      70px;
-  }
-
 }
