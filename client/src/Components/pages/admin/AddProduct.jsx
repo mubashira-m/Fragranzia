@@ -138,7 +138,7 @@ function AddProduct() {
       });
 
       if (result.isConfirmed) {
-        navigate("/products");
+        navigate("/admin/products");
       }
 
     } catch (error) {
