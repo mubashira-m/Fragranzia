@@ -7,7 +7,9 @@ import "./Home.css";
 
 import hero1 from "../../../assets/hero1.png";
 import hero2 from "../../../assets/hero2.png";
-import promo1 from "../../../assets/promo1.png";
+import card1 from "../../../assets/card1.png";
+import card2 from "../../../assets/card2.png";
+import card3 from "../../../assets/card3.png";
 import promo2 from "../../../assets/perfumeimage1.png";
 import promo3 from "../../../assets/pefumeimage2.png";
 import promoimage1 from "../../../assets/promocard1.png";
@@ -266,15 +268,15 @@ function Home() {
         {/* PROMOTIONAL CARDS */}
         <section className="home-promo" id="gifting">
           <div className="home-promo-card">
-            <img src={promo1} alt="Exclusive perfume offers" />
+            <img src={card1} alt="Exclusive perfume offers" />
           </div>
 
           <div className="home-promo-card">
-            <img src={promo2} alt="Gift a scent to your loved one" />
+            <img src={card2} alt="Gift a scent to your loved one" />
           </div>
 
           <div className="home-promo-card">
-            <img src={promo3} alt="Luxury fragrance collection" />
+            <img src={card3} alt="Luxury fragrance collection" />
           </div>
         </section>
 
