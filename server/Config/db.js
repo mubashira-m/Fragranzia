@@ -11,7 +11,7 @@ if (!cached) {
 }
 
 const connectDb = async () => {
-  if (cached.conn) {
+  if (cached.conn && mongoose.connection.readyState === 1) {
     return cached.conn;
   }
 
@@ -28,11 +28,14 @@ const connectDb = async () => {
       });
   }
 
-  cached.conn = await cached.promise;
-
-  console.log("MongoDB Connected");
-
-  return cached.conn;
+  try {
+    cached.conn = await cached.promise;
+    console.log("MongoDB Connected");
+    return cached.conn;
+  } catch (error) {
+    cached.conn = null;
+    throw error;
+  }
 };
 
 module.exports = connectDb;
