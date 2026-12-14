@@ -16,10 +16,26 @@ const app = express();
 
 const PORT = 5000;
 
-connectDb();
+app.use(async (req, res, next) => {
+  try {
+    await connectDb();
+    next();
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
 
+    res.status(500).json({
+      message: "Database connection failed"
+    });
+  }
+});
 
-app.use(cors());
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://fragranzia-frontend-six.vercel.app"
+    ],
+    credentials: true
+}));
 app.use(express.json());
 app.use("/auth", authRoutes);
 // app.use(

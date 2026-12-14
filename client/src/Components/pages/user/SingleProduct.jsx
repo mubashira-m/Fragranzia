@@ -15,7 +15,7 @@ import {
 import Header from "../../Header";
 import "./SingleProduct.css";
 
-const API_URL = "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const getImageUrl = (image) => {
   if (!image) return "/placeholder.png";

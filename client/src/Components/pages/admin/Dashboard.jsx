@@ -21,11 +21,10 @@ import {
   Activity,
 } from "lucide-react";
 
-import Sidebar from "../../Sidebar";
+
 import "./Dashboard.css";
 
-const API_URL = "http://localhost:5000";
-
+const API_URL = import.meta.env.VITE_API_URL;
 const COLORS = ["#4385ee", "#2db78b", "#f4b740", "#a66bf0", "#ed7185"];
 
 const getArray = (data) => {

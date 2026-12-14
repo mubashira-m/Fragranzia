@@ -4,9 +4,8 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
 import "./AddProduct.css";
-import Sidebar from "../../Sidebar";
 
-const API_URL = "http://localhost:5000/products";
+const API_URL = `${import.meta.env.VITE_API_URL}/products`;
 
 function AddProduct() {
   const navigate = useNavigate();
@@ -29,9 +28,9 @@ function AddProduct() {
   useEffect(() => {
     const getCategories = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:5000/categories"
-        );
+       const response = await axios.get(
+  `${import.meta.env.VITE_API_URL}/categories`
+);
 
         setCategories(response.data);
       } catch (error) {

@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import Sidebar from "../../Sidebar";
+
 import "./Order.css";
 
-const API_URL = "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const OrderManagement = () => {
   const [orders, setOrders] = useState([]);

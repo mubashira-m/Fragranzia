@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import Header from "../../Header";
+
 import "./Profile.css";
 import { useNavigate } from "react-router-dom";
 import { LogOut } from "lucide-react";
 import Swal from "sweetalert2";
-const API_URL = "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const Profile = () => {
   const navigate = useNavigate();

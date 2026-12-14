@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
 import "./Category.css";
-import Sidebar from "../../Sidebar";
+
 
 function Category() {
-  const API_URL = "http://localhost:5000/categories";
+  const API_URL = `${import.meta.env.VITE_API_URL}/categories`;
 
   const [showAddCategory, setShowAddCategory] = useState(false);
   const [editMode, setEditMode] = useState(false);

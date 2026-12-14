@@ -4,8 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "./ProductList.css";
 import Sidebar from "../../Sidebar";
 import Swal from "sweetalert2";
-const API_URL = "http://localhost:5000/products";
-
+const API_URL = `${import.meta.env.VITE_API_URL}/products`;
 function Product() {
   const [products, setProducts] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);

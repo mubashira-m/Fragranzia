@@ -6,7 +6,7 @@ import { ShoppingBag, Heart } from "lucide-react";
 
 import Swal from "sweetalert2";
 
-const API_URL = "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL;
 const PRODUCT_API = `${API_URL}/products`;
 const WISHLIST_API = `${API_URL}/wishlist`;
 const userId = localStorage.getItem("userId");
@@ -38,24 +38,22 @@ const Products = () => {
   };
 
   useEffect(() => {
-  getProducts();
+    getProducts();
 
-  const fetchWishlist = async () => {
-    try {
-      if (!userId) return;
+    const fetchWishlist = async () => {
+      try {
+        if (!userId) return;
 
-      const response = await axios.get(
-        `${WISHLIST_API}/${userId}`
-      );
+        const response = await axios.get(`${WISHLIST_API}/${userId}`);
 
-      setWishlist(response.data.wishlist || []);
-    } catch (error) {
-      console.log("Wishlist fetch error:", error);
-    }
-  };
+        setWishlist(response.data.wishlist || []);
+      } catch (error) {
+        console.log("Wishlist fetch error:", error);
+      }
+    };
 
-  fetchWishlist();
-}, []);
+    fetchWishlist();
+  }, []);
   // Get unique categories
   const categories = [
     "All",
@@ -92,136 +90,123 @@ const Products = () => {
   }
   //add to whishlist
   const addToWishlist = async (product) => {
-  try {
-    if (!userId) {
-      Swal.fire({
-        title: "Login Required!",
-        text: "Please login first to add products to your wishlist.",
-        icon: "warning",
-        confirmButtonColor: "#00465a",
-        confirmButtonText: "Go to Login",
-        showCancelButton: true,
-        cancelButtonText: "Cancel",
-      }).then((result) => {
-        if (result.isConfirmed) {
-          navigate("/login");
-        }
-      });
+    try {
+      if (!userId) {
+        Swal.fire({
+          title: "Login Required!",
+          text: "Please login first to add products to your wishlist.",
+          icon: "warning",
+          confirmButtonColor: "#00465a",
+          confirmButtonText: "Go to Login",
+          showCancelButton: true,
+          cancelButtonText: "Cancel",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            navigate("/login");
+          }
+        });
 
-      return;
+        return;
+      }
+
+      const alreadyExists = wishlist.some((item) => item._id === product._id);
+
+      if (alreadyExists) {
+        await axios.delete(`${WISHLIST_API}/${userId}/${product._id}`);
+
+        setWishlist((prev) => prev.filter((item) => item._id !== product._id));
+
+        Swal.fire({
+          title: "Removed!",
+          text: "Product removed from your wishlist.",
+          icon: "success",
+          confirmButtonColor: "#00465a",
+          timer: 1500,
+          showConfirmButton: false,
+        });
+      } else {
+        await axios.post(`${WISHLIST_API}/add`, {
+          userId,
+          productId: product._id,
+        });
+
+        setWishlist((prev) => [...prev, product]);
+
+        Swal.fire({
+          title: "Added to Wishlist!",
+          text: "Your favourite perfume has been added.",
+          icon: "success",
+          confirmButtonColor: "#00465a",
+          timer: 1500,
+          showConfirmButton: false,
+        });
+      }
+    } catch (error) {
+      console.log("Wishlist error:", error.response?.data || error);
+
+      Swal.fire({
+        title: "Wishlist Error!",
+        text: error.response?.data?.message || "Something went wrong.",
+        icon: "error",
+        confirmButtonColor: "#00465a",
+      });
     }
-
-    const alreadyExists = wishlist.some(
-      (item) => item._id === product._id
-    );
-
-    if (alreadyExists) {
-      await axios.delete(
-        `${WISHLIST_API}/${userId}/${product._id}`
-      );
-
-      setWishlist((prev) =>
-        prev.filter((item) => item._id !== product._id)
-      );
-
-      Swal.fire({
-        title: "Removed!",
-        text: "Product removed from your wishlist.",
-        icon: "success",
-        confirmButtonColor: "#00465a",
-        timer: 1500,
-        showConfirmButton: false,
-      });
-
-    } else {
-      await axios.post(`${WISHLIST_API}/add`, {
-        userId,
-        productId: product._id,
-      });
-
-      setWishlist((prev) => [...prev, product]);
-
-      Swal.fire({
-        title: "Added to Wishlist!",
-        text: "Your favourite perfume has been added.",
-        icon: "success",
-        confirmButtonColor: "#00465a",
-        timer: 1500,
-        showConfirmButton: false,
-      });
-    }
-
-  } catch (error) {
-    console.log("Wishlist error:", error.response?.data || error);
-
-    Swal.fire({
-      title: "Wishlist Error!",
-      text: error.response?.data?.message || "Something went wrong.",
-      icon: "error",
-      confirmButtonColor: "#00465a",
-    });
-  }
-};
+  };
   //==add to cart===
- const addToCart = async (productId) => {
-  try {
-    const userId = localStorage.getItem("userId");
+  const addToCart = async (productId) => {
+    try {
+      const userId = localStorage.getItem("userId");
 
-    if (!userId) {
-      Swal.fire({
-        title: "Login Required!",
-        text: "Please login to add products to your cart.",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#00465a",
-        cancelButtonColor: "#999",
-        confirmButtonText: "Go to Login",
-        cancelButtonText: "Cancel",
-      }).then((result) => {
-        if (result.isConfirmed) {
-          navigate("/login");
-        }
+      if (!userId) {
+        Swal.fire({
+          title: "Login Required!",
+          text: "Please login to add products to your cart.",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#00465a",
+          cancelButtonColor: "#999",
+          confirmButtonText: "Go to Login",
+          cancelButtonText: "Cancel",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            navigate("/login");
+          }
+        });
+
+        return;
+      }
+
+      await axios.post(`${API_URL}/cart`, {
+        userId,
+        productId,
       });
+      Swal.fire({
+        title: "Added to Cart!",
+        text: "Your perfume has been added to your cart.",
+        icon: "success",
+        confirmButtonColor: "#00465a",
+        timer: 1500,
+        showConfirmButton: false,
+      });
+    } catch (error) {
+      console.log(error.response?.data || error.message);
 
-      return;
+      Swal.fire({
+        title: "Failed!",
+        text: error.response?.data?.message || "Failed to add product to cart.",
+        icon: "error",
+        confirmButtonColor: "#00465a",
+      });
     }
-
-    await axios.post("http://localhost:5000/cart", {
-      userId,
-      productId,
-    });
-
-    Swal.fire({
-      title: "Added to Cart!",
-      text: "Your perfume has been added to your cart.",
-      icon: "success",
-      confirmButtonColor: "#00465a",
-      timer: 1500,
-      showConfirmButton: false,
-    });
-
-  } catch (error) {
-    console.log(error.response?.data || error.message);
-
-    Swal.fire({
-      title: "Failed!",
-      text: error.response?.data?.message || "Failed to add product to cart.",
-      icon: "error",
-      confirmButtonColor: "#00465a",
-    });
-  }
-};
+  };
   return (
     <div className="products-page">
-    
       <div className="home-offer">
         ENJOY FESTIVE DISCOUNTS! FREE SHIPPING ABOVE 999 !
       </div>
 
       <div className="products-page">
         {/* PAGE HEADER */}
-
-        
 
         {/* PRODUCTS HEADER */}
 
@@ -378,8 +363,7 @@ const Products = () => {
           </div>
         </section>
       </div>
-      </div>
-    
+    </div>
   );
 };
 

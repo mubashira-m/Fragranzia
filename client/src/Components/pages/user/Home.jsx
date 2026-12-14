@@ -14,7 +14,7 @@ import promo2 from "../../../assets/perfumeimage1.png";
 import promo3 from "../../../assets/pefumeimage2.png";
 import promoimage1 from "../../../assets/promocard1.png";
 import promoimage2 from "../../../assets/promocard2.jpg";
-const API_URL = "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Home() {
   const navigate = useNavigate();

@@ -4,7 +4,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import "./SignUp.css";
-
+const API_URL = import.meta.env.VITE_API_URL;
 function SignUp() {
 
   const navigate = useNavigate();
@@ -97,7 +97,7 @@ function SignUp() {
     try {
 
       const res = await axios.post(
-        "http://localhost:5000/auth/register",
+        `${API_URL}/auth/register`,
         {
           username: formData.username.trim(),
           email: formData.email.trim(),
