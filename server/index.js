@@ -71,5 +71,4 @@ if (require.main === module) {
   });
 }
 
-// Vercel serverless export
 module.exports = app;
