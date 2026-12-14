@@ -13,7 +13,25 @@ const addressRoutes = require("./Routes/addressRoutes");
 const orderRoutes = require("./Routes/orderRoutes");
 const wishlistRoutes = require("./Routes/wishListRoutes");
 const app = express();
+const cors = require("cors");
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://fragranzia-frontend-six.vercel.app"
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
 const PORT = 5000;
 
 app.use(async (req, res, next) => {
@@ -29,14 +47,9 @@ app.use(async (req, res, next) => {
   }
 });
 
-app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://fragranzia-frontend-six.vercel.app"
-    ],
-    credentials: true
-}));
+
 app.use(express.json());
+
 app.use("/auth", authRoutes);
 // app.use(
 //   "/uploads",
