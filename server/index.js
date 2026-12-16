@@ -52,6 +52,14 @@ app.use(async (req, res, next) => {
   }
 });
 
+// Health check
+app.get("/", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    message: "Fragranzia API is running"
+  });
+});
+
 // API routes
 app.use("/auth", authRoutes);
 app.use("/categories", categoryRoutes);
